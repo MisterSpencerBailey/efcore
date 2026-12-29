@@ -854,6 +854,9 @@
           "Member": "static System.TimeOnly? DateTrunc(this Microsoft.EntityFrameworkCore.DbFunctions _, string datepart, System.TimeOnly? time);"
         },
         {
+          "Member": "static int Difference(this Microsoft.EntityFrameworkCore.DbFunctions _, string expression1, string expression2);"
+        },
+        {
           "Member": "static bool FreeText(this Microsoft.EntityFrameworkCore.DbFunctions _, object propertyReference, string freeText, int languageTerm);"
         },
         {
@@ -874,6 +877,9 @@
         },
         {
           "Member": "static System.DateTime SmallDateTimeFromParts(this Microsoft.EntityFrameworkCore.DbFunctions _, int year, int month, int day, int hour, int minute);"
+        },
+        {
+          "Member": "static string Soundex(this Microsoft.EntityFrameworkCore.DbFunctions _, string expression);"
         },
         {
           "Member": "static double? StandardDeviationPopulation(this Microsoft.EntityFrameworkCore.DbFunctions _, System.Collections.Generic.IEnumerable<byte> values);"

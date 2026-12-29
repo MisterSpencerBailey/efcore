@@ -128,14 +128,34 @@ public class SqlServerStringMethodTranslator(
                     _ => null
                 }
                 : method.DeclaringType == typeof(SqlServerDbFunctionsExtensions)
-                && method.Name == nameof(SqlServerDbFunctionsExtensions.PatIndex)
-                && arguments is [_, var pattern, var expression]
-                    ? sqlExpressionFactory.Function(
-                        "PATINDEX",
-                        [pattern, expression],
-                        nullable: true,
-                        argumentsPropagateNullability: Statics.TrueArrays[2],
-                        method.ReturnType)
+                    ? method.Name switch
+                    {
+                        nameof(SqlServerDbFunctionsExtensions.PatIndex) when arguments is [_, var pattern, var expression]
+                            => sqlExpressionFactory.Function(
+                                "PATINDEX",
+                                [pattern, expression],
+                                nullable: true,
+                                argumentsPropagateNullability: Statics.TrueArrays[2],
+                                method.ReturnType),
+
+                        nameof(SqlServerDbFunctionsExtensions.Soundex) when arguments is [_, var expression]
+                            => sqlExpressionFactory.Function(
+                                "SOUNDEX",
+                                [expression],
+                                nullable: true,
+                                argumentsPropagateNullability: Statics.TrueArrays[1],
+                                method.ReturnType),
+
+                        nameof(SqlServerDbFunctionsExtensions.Difference) when arguments is [_, var expression1, var expression2]
+                            => sqlExpressionFactory.Function(
+                                "DIFFERENCE",
+                                [expression1, expression2],
+                                nullable: true,
+                                argumentsPropagateNullability: Statics.TrueArrays[2],
+                                method.ReturnType),
+
+                        _ => null
+                    }
                     : null;
 
     private SqlExpression TranslateReplace(

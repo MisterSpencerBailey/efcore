@@ -2382,6 +2382,44 @@ public static class SqlServerDbFunctionsExtensions
         string expression)
         => throw new InvalidOperationException(CoreStrings.FunctionOnClient(nameof(PatIndex)));
 
+    /// <summary>
+    ///     Returns a four-character code based on how the specified character expression sounds when spoken in English.
+    /// </summary>
+    /// <remarks>
+    ///     See <see href="https://aka.ms/efcore-docs-database-functions">Database functions</see>, and
+    ///     <see href="https://aka.ms/efcore-docs-sqlserver">Accessing SQL Server and Azure SQL databases with EF Core</see>
+    ///     for more information and examples.
+    /// </remarks>
+    /// <param name="_">The <see cref="DbFunctions" /> instance.</param>
+    /// <param name="expression">The character expression to evaluate.</param>
+    /// <returns>A four-character code representing the phonetic value of the specified expression.</returns>
+    /// <seealso href="https://learn.microsoft.com/sql/t-sql/functions/soundex-transact-sql">SQL Server documentation for <c>SOUNDEX</c>.</seealso>
+    public static string Soundex(
+        this DbFunctions _,
+        string expression)
+        => throw new InvalidOperationException(CoreStrings.FunctionOnClient(nameof(Soundex)));
+
+    /// <summary>
+    ///     Returns an integer indicating the degree of similarity between the <c>SOUNDEX</c> values of two character expressions.
+    /// </summary>
+    /// <remarks>
+    ///     See <see href="https://aka.ms/efcore-docs-database-functions">Database functions</see>, and
+    ///     <see href="https://aka.ms/efcore-docs-sqlserver">Accessing SQL Server and Azure SQL databases with EF Core</see>
+    ///     for more information and examples.
+    /// </remarks>
+    /// <param name="_">The <see cref="DbFunctions" /> instance.</param>
+    /// <param name="expression1">The first character expression to compare.</param>
+    /// <param name="expression2">The second character expression to compare.</param>
+    /// <returns>
+    ///     An integer from 0 to 4, where 0 indicates little or no phonetic similarity and 4 indicates the greatest phonetic similarity.
+    /// </returns>
+    /// <seealso href="https://learn.microsoft.com/sql/t-sql/functions/difference-transact-sql">SQL Server documentation for <c>DIFFERENCE</c>.</seealso>
+    public static int Difference(
+        this DbFunctions _,
+        string expression1,
+        string expression2)
+        => throw new InvalidOperationException(CoreStrings.FunctionOnClient(nameof(Difference)));
+
     #region Sample standard deviation
 
     /// <summary>

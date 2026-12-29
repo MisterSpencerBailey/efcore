@@ -256,6 +256,44 @@ WHERE PATINDEX(N'%Nancy%', [e].[FirstName]) = CAST(1 AS bigint)
 """);
     }
 
+    [Fact]
+    public async Task Soundex_column()
+    {
+        using var context = CreateContext();
+        var result = await context.Employees
+            .Where(e => e.FirstName == "Steven")
+            .Select(e => EF.Functions.Soundex(e.FirstName))
+            .ToListAsync();
+
+        Assert.Equal("S315", Assert.Single(result));
+
+        AssertSql(
+            """
+SELECT SOUNDEX([e].[FirstName])
+FROM [Employees] AS [e]
+WHERE [e].[FirstName] = N'Steven'
+""");
+    }
+
+    [Fact]
+    public async Task Difference_literal()
+    {
+        using var context = CreateContext();
+        var result = await context.Employees
+            .Where(e => e.FirstName == "Steven")
+            .Select(e => EF.Functions.Difference(e.FirstName, "Stephen"))
+            .ToListAsync();
+
+        Assert.Equal(4, Assert.Single(result));
+
+        AssertSql(
+            """
+SELECT DIFFERENCE([e].[FirstName], N'Stephen')
+FROM [Employees] AS [e]
+WHERE [e].[FirstName] = N'Steven'
+""");
+    }
+
     [Theory, MemberData(nameof(IsAsyncData))]
     public virtual async Task DateDiff_Year(bool async)
     {
